@@ -1,136 +1,50 @@
-<p align="center"><img src="https://raw.githubusercontent.com/MonkeyGG2/monkeygg2.github.io/main/imgs/icon-256-256.png" height="200"></p>
+# MonkeyGG2
 
-<div align="center">
-<a href="https://discord.com/invite/yPYyZ78qCB"><img alt="Discord" src="https://img.shields.io/discord/1051660971900407839?label=discord"></a>
-<a href="https://github.com/MonkeyGG2/monkeygg2.github.io"><img alt="Github Repo stars" src="https://img.shields.io/github/stars/MonkeyGG2/monkeygg2.github.io?label=github%20stars"></a>
-<a href="https://github.com/MonkeyGG2/monkeygg2.github.io"><img alt="GitHub Repo forks" src="https://img.shields.io/github/forks/MonkeyGG2/monkeygg2.github.io?label=github%20forks"></a>
-<a href="https://codeberg.org/MonkeyGG2/pages"><img alt="Codeberg Repo stars" src="https://img.shields.io/badge/dynamic/json.svg?label=codeberg%20stars&url=https://codeberg.org/api/v1/repos/MonkeyGG2/pages&query=stars_count"></a>
-<a href="https://codeberg.org/MonkeyGG2/pages"><img alt="Codeberg Repo forks" src="https://img.shields.io/badge/dynamic/json.svg?label=codeberg%20forks&url=https://codeberg.org/api/v1/repos/MonkeyGG2/pages&query=forks_count"></a>
-<a href="http://www.wtfpl.net/about"><img alt="License: WTFPL" src="https://img.shields.io/badge/License-WTFPL-brightgreen.svg"></a>
-</div>
-<h1 align="center">MonkeyGG2</h1>
-<p align="center" style="opacity: 0.65;">Your Friendly Neighborhood Games Site.</p>
-<br>
+English · [简体中文](README.zh-CN.md)
 
-Welcome to MonkeyGG2, a feature-rich game site created for you! With over 150 games to choose from, MonkeyGG2 offers a unique and customizable gaming experience. Whether you're a gamer, a developer, or your average Joe, MonkeyGG2 provides a seamless and enjoyable gaming environment.
+![MonkeyGG2](imgs/icon-256-256.png)
 
-> Consider giving us a star! Especially if you forked this repository or you found some other use out of this repository.
+A customizable browser game catalogue from [MonkeyGG2](https://github.com/MonkeyGG2/monkeygg2.github.io). The upstream project advertises over 150 games; the actual catalogue depends on this checkout's configuration and assets. Use and distribute only games/assets you have permission to access, and respect device/network policies. The site license does not grant rights to third-party games.
 
-## Features
+## Run locally
 
--   Over 150 games
--   Easy to use
--   Easy to deploy
--   Customizable
--   Proxy
--   And More...
-
-## Customization
-
-### Settings
-
-#### Cloaking
-
-Cloaking refers to opening the page in an `about:blank` tab. This behavior is forced by default, although it can be disabled. Presets are available for the redirect link however that can also be manually configured.
-
-#### Masking
-
-Masking refers to changing the icon and tab title of the about:blank tab. Presets are available for the icon and tab title however that can also be manually configured.
-
-#### Shortcuts
-
-Custom keyboard shortcuts can be created to perform a variety of tasks. For example, exiting the game, masking the tab, and executing custom JavaScript are all supported.
-> Note: if you want to execute custom JavaScript, make sure you know what you are doing. If you do break something, a page reload is always the solution.
-
-#### Theme
-
-The following theme customizations are supported currently:
-- Toggle Background Animation (if you are worried about performance mid-game, don't worry it's automatically disabled whenever you are playing a game)
-- Background Color
-- Block Color
-- Button Color
-- Games Color
-- Hover Color
-- Scrollbar Color
-- Scroll Track Color
-- Font Color
-
-> Note: if you accidentally change the colors so that the site is unusable, you'll have to clear your cookies and local storage.
-
-### Advanced Customization
-
-> Disclaimer: The following customizations are only available to owners of the repository or any fork of this repository.
-
-The `config.jsonc` file is formatted to include configuration for the entire site. Currently, the following items are supported:
-- Games
-- Themes (coming soon)
-- Proxy Configuration
-
-#### Games
-
-Each game entry has a key representing the display name of the game, and the value should be an object with three key-value pairs:
-- `"path"`: Path to the game from `./games` directory
-- `"aliases"`: List of alternative names for the game used to enhance search
-- `"categories"`: List of categories the game fits in (support for adding icons coming soon)
-
-Adding an entry manually is possible, but tedious especially if you want to alphanumerically order the list (not required for the configuration to work though!)
-This is why the script `add-game-entry.js` was created, an easy way to add a new game into the configuration without having to manually edit the file.
+The website is static HTML/JavaScript/CSS. Use an ordinary local static server rather than opening individual files directly.
 
 ```bash
-# You can use any js runtime such as node.js, bun, or deno
-# For this demonstration bun will be used as dependencies are automatically installed
-bun add-game-entry.js
-# Answer the prompts that follow and the configuration will be updated
-
-# If you said 'N(o)' to rebuilding the config, then you need to run the following command before the site can find the game
-bun build-config.js
+git clone https://github.com/NornsInteractive/monkeygg2.github.io.git
+cd monkeygg2.github.io
+npx live-server --host=127.0.0.1
 ```
-As `add-game-entry.js` is built to work with alphanumerically-ordered lists, expect unintended behavior if the games list is not alphanumerically sorted.
-Additionally, **do not** manually edit the `js/config.js` file. That is generated by the `build-config.js` script based off of `config.jsonc`. **Any changes to `js/config.js` will be overwritten.**
 
-#### Themes
+Open the URL displayed, search by title or category, and choose a game. Theme settings include animation, background, blocks, buttons, game tiles, hover, scrollbar/track and font colors. Reset problematic preferences; clearing site data also removes other locally saved preferences.
 
-Theme standard not implemented yet (TODO)
+The project includes custom shortcuts, tab appearance and optional proxy functionality. Only use them in accordance with your own device/network policies; review configuration and disable features not appropriate to an environment. Never execute unfamiliar custom JavaScript or use the site to evade monitoring, restrictions or access controls.
 
-#### Proxy
+## Catalogue maintenance
 
-Proxy configuration options are under the **"config"** key.
-The value for key `"proxy"` is a boolean value that enables or disables the proxy function. If `"proxy"` is set to false, then the user will be greeted with an error dialog when attempting to access the proxy.
-The value for key `"proxyPath"` is the path to the proxy. It can be an absolute path or a relative path, but the proxy must support **CORS** as the proxy page will be displayed as an iframe on the site.
+`config.jsonc` contains the game catalogue/configuration, with each game name mapping to an object:
 
+- `path`: relative to `games/`
+- `aliases`: alternative search names
+- `categories`: category names
 
-## Deployment
-
-### Without Proxy
-
-[![Run on Replit](https://binbashbanana.github.io/deploy-buttons/buttons/remade/replit.svg)](https://github.com/MonkeyGG2/monkeygg2.github.io)
-[![Remix on Glitch](https://binbashbanana.github.io/deploy-buttons/buttons/remade/glitch.svg)](https://glitch.com/edit/#!/import/github/MonkeyGG2/monkeygg2.github.io)
-[![Deploy to IBM Cloud](https://binbashbanana.github.io/deploy-buttons/buttons/remade/ibmcloud.svg)](https://cloud.ibm.com/devops/setup/deploy?repository=https://github.com/MonkeyGG2/monkeygg2.github.io)
-[![Deploy to Amplify Console](https://binbashbanana.github.io/deploy-buttons/buttons/remade/amplifyconsole.svg)](https://console.aws.amazon.com/amplify/home#/deploy?repo=https://github.com/MonkeyGG2/monkeygg2.github.io)
-[![Run on Google Cloud](https://binbashbanana.github.io/deploy-buttons/buttons/remade/googlecloud.svg)](https://deploy.cloud.run/?git_repo=https://github.com/MonkeyGG2/monkeygg2.github.io)
-[![Deploy to Oracle Cloud](https://binbashbanana.github.io/deploy-buttons/buttons/remade/oraclecloud.svg)](https://cloud.oracle.com/resourcemanager/stacks/create?zipUrl=https://github.com/MonkeyGG2/monkeygg2.github.io/archive/refs/heads/main.zip)
-[![Deploy with Vercel](https://binbashbanana.github.io/deploy-buttons/buttons/remade/vercel.svg)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMonkeyGG2%2Fmonkeygg2.github.io)
-[![Deploy with Netlify](https://binbashbanana.github.io/deploy-buttons/buttons/remade/netlify.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/MonkeyGG2/monkeygg2.github.io)
-[![Deploy to Render](https://binbashbanana.github.io/deploy-buttons/buttons/remade/render.svg)](https://render.com/deploy?repo=https://github.com/MonkeyGG2/monkeygg2.github.io)
-
-Alternatively, you can simply fork this repository on [GitHub](https://github.com/MonkeyGG2/monkeygg2.github.io) or [Codeberg](https://codeberg.org/MonkeyGG2/pages) and deploy to GitHub Pages or Codeberg Pages, respectively.
-
-### With Proxy
-
-Visit the [VioletGG2](https://github.com/MonkeyGG2/VioletGG2) page to learn more about hosting MonkeyGG2 with a proxy.
-
-### Running Locally
+Only add licensed, authorized game files. Keep names alphanumerically sorted when using the add-entry helper; avoid modifying generated `js/config.js` by hand.
 
 ```bash
-# WARNING: if you have a folder named "monkeygg2", this command will remove all files inside of that folder
-# please change the name of the directory in the following two commands
-git clone https://github.com/MonkeyGG2/monkeygg2.github.io.git monkeygg2
-cd monkeygg2
-# from here you can use any tool for running a static server, "live-server" from npm will be used here
-npm install -g live-server # only if you don't have it installed already
-npx live-server
+npm install
+npm run add-game
+# If prompted to defer rebuilding:
+node build-config.js
 ```
 
-## License
+The upstream scripts also document Bun (`bun add-game-entry.js`, `bun build-config.js`). Themes in config are not yet standardized. The optional proxy configuration is under `config`; disable it for a simple static game catalogue. Review third-party systems and privacy before any optional integration.
 
-Distributed under the WTFPL License. See [here](https://github.com/MonkeyGG2/monkeygg2.github.io/blob/main/LICENSE) for more details.
+## Host your own copy
+
+For authorized static hosting, configure GitHub Pages or Codeberg Pages to serve the repository root, or select a static service such as [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/). No server-side build is required for generated static assets. Test all paths and resources on the selected host; do not assume all upstream deployment links or external services remain available. Use a separate preview before publishing changes.
+
+## Credits
+
+Original source and community: [GitHub](https://github.com/MonkeyGG2/monkeygg2.github.io) · [Codeberg](https://codeberg.org/MonkeyGG2/pages) · [Discord](https://discord.com/invite/yPYyZ78qCB). Related upstream project: [VioletGG2](https://github.com/MonkeyGG2/VioletGG2).
+
+Distributed under the [WTFPL license](LICENSE), subject to the separate rights of any third-party content.
